@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title data-i18n="bld.title">Конструктор комплекта</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="js/theme-init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">🎼 Smash Music</a>
+    <nav>
+      <a href="index.html#catalog" data-i18n="nav.catalog">Каталог</a>
+      <a href="builder.html" data-i18n="nav.bundle">Комплект</a>
+      <a href="planner.html" data-i18n="nav.board">Педалборд</a>
+      <a href="index.html#about" data-i18n="nav.about">О магазине</a>
+    </nav>
+    <div class="right">
+      <div class="tools" id="tools" data-currency></div>
+      <div class="auth" id="auth"></div>
+      <a class="cart-btn" href="index.html#cart"><b data-i18n="cart">Корзина</b><span id="count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-page">
+  <div class="wrap">
+    <h1 data-i18n="bld.title">Конструктор комплекта</h1>
+    <p class="intro" data-i18n="bld.intro"></p>
+    <div class="bld">
+      <div id="slots"></div>
+      <aside class="bld-sum" id="summary"></aside>
+    </div>
+  </div>
+</main>
+
+<a class="fab" href="index.html#cart" aria-label="Cart">🛒<span id="fabCount">0</span></a>
+<div class="toast" id="toast"></div>
+
+<script src="js/products-data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/builder.js"></script>
+</body>
+</html>
