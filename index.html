@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title data-i18n="title.home">Smash Music — магазин музыкальных инструментов</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="js/theme-init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">🎼 Smash Music</a>
+    <nav>
+      <a href="index.html#catalog" data-i18n="nav.catalog">Каталог</a>
+      <a href="builder.html" data-i18n="nav.bundle">Комплект</a>
+      <a href="planner.html" data-i18n="nav.board">Педалборд</a>
+      <a href="index.html#about" data-i18n="nav.about">О магазине</a>
+    </nav>
+    <div class="right">
+      <div class="tools" id="tools" data-currency></div>
+      <div class="auth" id="auth"></div>
+      <button class="cart-btn" id="openCart"><b data-i18n="cart">Корзина</b><span id="count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1 data-i18n="hero.title">Инструменты, которые хочется взять в руки</h1>
+        <p data-i18n="hero.text"></p>
+        <a class="btn" href="#catalog" data-i18n="hero.btn">Смотреть каталог</a>
+      </div>
+      <div class="slider" aria-label="Гитары">
+        <input type="radio" name="slide" id="s0" aria-label="PRS SE Paul's Guitar" checked>
+        <input type="radio" name="slide" id="s1" aria-label="PRS SE CE 24 Satin">
+        <input type="radio" name="slide" id="s2" aria-label="Gibson Les Paul Zakk Wylde">
+        <input type="radio" name="slide" id="s3" aria-label="Strandberg Boden">
+        <div class="slides">
+          <figure class="slide"><img src="img/prs-blue.png" alt="PRS SE Paul's Guitar"><figcaption>PRS SE Paul's Guitar</figcaption>
+            <label class="prev" for="s3" title="Назад">‹</label><label class="next" for="s1" title="Вперёд">›</label></figure>
+          <figure class="slide"><img src="img/prs-red.png" alt="PRS SE CE 24 Satin"><figcaption>PRS SE CE 24 Satin</figcaption>
+            <label class="prev" for="s0" title="Назад">‹</label><label class="next" for="s2" title="Вперёд">›</label></figure>
+          <figure class="slide dark"><img src="img/gibson-zw.png" alt="Gibson Les Paul Zakk Wylde"><figcaption>Gibson Les Paul Zakk Wylde</figcaption>
+            <label class="prev" for="s1" title="Назад">‹</label><label class="next" for="s3" title="Вперёд">›</label></figure>
+          <figure class="slide"><img src="img/strandberg.png" alt="Strandberg Boden"><figcaption>Strandberg Boden</figcaption>
+            <label class="prev" for="s2" title="Назад">‹</label><label class="next" for="s0" title="Вперёд">›</label></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap perks">
+    <div class="perk"><b data-i18n="perk1.t"></b><span data-i18n="perk1.d"></span></div>
+    <div class="perk"><b data-i18n="perk2.t"></b><span data-i18n="perk2.d"></span></div>
+    <div class="perk"><b data-i18n="perk3.t"></b><span data-i18n="perk3.d"></span></div>
+  </div>
+
+  <section id="catalog">
+    <div class="wrap">
+      <h2 data-i18n="catalog">Каталог</h2>
+      <div class="searchbar"><input type="search" id="search" data-i18n-ph="search.ph" autocomplete="off"></div>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <h2 data-i18n="about.title">О магазине</h2>
+      <p data-i18n="about.text"></p>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts"><div class="wrap">Фото: <a href="https://commons.wikimedia.org" target="_blank">Wikipedia / Wikimedia Commons</a></div>
+  <div class="wrap">© 2026 Smash Music · info@smashmusic.example · <span data-i18n="hours"></span></div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><h3 data-i18n="cart.title">Ваша корзина</h3><button class="x" id="closeCart" aria-label="Close">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="total"><span data-i18n="total">Итого</span><span id="total">0</span></div>
+    <button class="btn" id="checkout" data-i18n="checkout">Оформить заказ</button>
+  </div>
+</aside>
+<button class="fab" id="fabCart" type="button" aria-label="Cart">🛒<span id="fabCount">0</span></button>
+<div class="toast" id="toast"></div>
+
+<script src="js/products-data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<!-- Помощник (только HTML и CSS) -->
+<details class="help-widget">
+  <summary class="help-button" aria-label="Помощник сайта" title="Помощник"></summary>
+  <div class="help-window" lang="ru">
+    <h3>Помощник Smash Music</h3>
+    <p>Здравствуйте! Что подсказать?</p>
+    <details name="help-q">
+      <summary>🔎 Как найти инструмент?</summary>
+      <p>Откройте <a href="index.html#catalog">каталог</a> и выберите категорию или введите название в поиск. Комплект с проверкой совместимости можно собрать в <a href="builder.html">конструкторе</a>.</p>
+    </details>
+    <details name="help-q">
+      <summary>🗂 Где категории товаров?</summary>
+      <p>В разделе <a href="index.html#catalog">«Каталог»</a>, под строкой поиска. Кнопка «Все» снова покажет весь ассортимент.</p>
+    </details>
+    <details name="help-q">
+      <summary>⌨️ Как пользоваться поиском?</summary>
+      <p>Начните вводить название в поле над категориями, список обновится сразу. Поиск работает внутри выбранной категории.</p>
+    </details>
+    <details name="help-q">
+      <summary>🤍 Как добавить в избранное?</summary>
+      <p>Избранного у нас пока нет. Чтобы не потерять товар, добавьте его в корзину: она сохраняется в этом браузере.</p>
+    </details>
+    <details name="help-q">
+      <summary>ℹ️ Где информация о товаре?</summary>
+      <p>Прямо на карточке в каталоге: фото, категория, описание и цена.</p>
+    </details>
+    <details name="help-q">
+      <summary>🛒 Как оформить заказ?</summary>
+      <p>Нажмите «В корзину» на карточке. Откройте «Корзину» вверху или значок 🛒 внизу, проверьте товары и нажмите «Оформить заказ».</p>
+    </details>
+  </div>
+</details>
+
+</body>
+</html>
